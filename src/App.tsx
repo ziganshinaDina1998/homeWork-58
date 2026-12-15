@@ -1,10 +1,14 @@
 import {useState} from "react";
 import Modal from "./shared/Modal/Modal.tsx";
+import Alert from "./shared/Alert/Alert.tsx";
 
 function App() {
 
     const [showModal, setShowModal] = useState(false);
+    const [showAlert, setShowAlert] = useState(true);
+
     const cancel = () => setShowModal(false);
+    const closeAlert = () => setShowAlert(false);
 
     return (
         <div className="container mt-4">
@@ -25,6 +29,21 @@ function App() {
             >
                 <p>This is modal content</p>
             </Modal>
+
+            <div>
+                {showAlert && (
+                    <Alert
+                        type="warning"
+                        onDismiss={closeAlert}
+                    >
+                        This is a warning type alert
+                    </Alert>
+                )}
+
+                <Alert type="success">
+                    This is a success type alert
+                </Alert>
+            </div>
         </div>
     )
 }
